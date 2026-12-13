@@ -38,6 +38,7 @@ class BookingService:
             self.db.rollback()
             raise EventUnavailable
         event = self.events.get(event_id)
+        self.db.refresh(event)  # Refresh an object already present in the identity map.
         booking = Booking(
             user_id=user_id,
             event_id=event_id,
@@ -65,7 +66,6 @@ class BookingService:
         event = self.events.get(booking.event_id)
         if event is None:
             raise BookingNotFound
-        # Event-start check and state transition are evaluated together by the DB.
         future_event = exists(select(Event.id).where(Event.id == Booking.event_id, Event.starts_at > now))
         result = self.db.execute(
             update(Booking)
@@ -83,5 +83,6 @@ class BookingService:
             ).execution_options(synchronize_session=False)
         )
         self.db.commit()
+        self.db.refresh(event)
         self.db.refresh(booking)
         return booking
