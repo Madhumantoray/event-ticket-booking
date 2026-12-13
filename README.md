@@ -399,6 +399,10 @@ Example once the image exists in the repository:
 
 AI assistance was used as a development aid for architecture discussion, implementation suggestions, test-case ideas, code review/debugging support and README drafting. The project owner remains responsible for reviewing, understanding, testing and accepting the code.
 
+### Commit attribution
+
+Commits in this repository are authored by the project owner. ChatGPT and Claude are acknowledged here as AI tools that assisted with the work, and their conversation records are linked below. They are not represented as GitHub user accounts or given fabricated `Co-authored-by` identities. A Git commit co-author trailer should be used only when the contributor has a real, verifiable GitHub-associated identity and the attribution accurately reflects that contributor's work. Future AI-assisted changes will continue to be disclosed in the project documentation and their relevant commit messages.
+
 For an accurate academic submission:
 - ChatGPT conversation: https://chatgpt.com/share/6b1e9c34-8214-83ec-9356-f7f4035fd42b
 - Claude conversation: https://claude.ai/share/73d46afc-ebd1-40be-8215-f10095ac86db
