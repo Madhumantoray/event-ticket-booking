@@ -33,7 +33,7 @@ def test_booking_price_snapshot_private_booking_list_and_event_history(db_engine
     other=token(client,"other-ticket-user@example.com")
     admin=admin_token(db_engine,client)
     event=make_event(client,admin,"PRICE-SNAPSHOT",datetime.now(timezone.utc)+timedelta(days=8))
-    booking=client.post(f"/api/bookings/{event['id']}/book",headers=owner,json={"tickets":2}).json()
+    booking=client.post(f"/api/events/{event['id']}/book",headers=owner,json={"tickets":2}).json()
 
     assert client.get("/api/bookings/me",headers=owner).json()[0]["id"]==booking["id"]
     assert client.get("/api/bookings/me",headers=other).json()==[]
