@@ -9,7 +9,7 @@ from sqlalchemy.orm import sessionmaker
 from app.models.event import Event
 from app.models.user import User
 from app.models.booking import Booking
-from app.services.booking_service import BookingService, EventUnavailable
+from app.services.booking_service import BookingService, EventUnavailable, InvalidBookingState
 from app.services.auth_service import AuthService, EmailAlreadyRegistered
 
 pytestmark = pytest.mark.skipif(
