@@ -32,4 +32,4 @@
 
 ## Scope and limitations
 
-This report records the automated checks in the linked CI run. It is not a penetration-test report, dependency vulnerability audit, or guarantee that the application has no security defects. Browser screenshots are intentionally not included until captured from a real running application; generated mockups are not presented as product evidence.
+This report records the automated checks in the linked CI run. It is not a penetration-test report, dependency vulnerability audit, or guarantee that the application has no security defects. Screenshots of the running application are embedded in the main [README](../README.md#screenshots).
