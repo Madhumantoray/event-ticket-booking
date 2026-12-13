@@ -1,1 +1,10 @@
-export default function App(){return <main className="min-h-screen bg-slate-950 px-6 py-20 text-white"><div className="mx-auto max-w-5xl"><p className="font-bold tracking-widest text-violet-300">EVENTLY</p><h1 className="mt-8 text-5xl font-black sm:text-7xl">Make room for <span className="text-violet-400">unforgettable.</span></h1><p className="mt-6 max-w-xl text-lg leading-8 text-slate-400">Discover live music, big ideas, and moments worth sharing. A simpler way to find events and manage your tickets.</p><p className="mt-10 text-sm text-slate-500">Booking features are being developed test-first.</p></div></main>}
+import {BrowserRouter,Navigate,Route,Routes} from "react-router-dom";
+import {AuthProvider} from "./auth/AuthContext";
+import ProtectedRoute from "./components/ProtectedRoute";
+import Layout from "./components/Layout";
+import {LoginPage,RegisterPage} from "./pages/AuthPages";
+import EventsPage from "./pages/EventsPage";
+import BookingsPage from "./pages/BookingsPage";
+import AdminEventsPage from "./pages/AdminEventsPage";
+function AppRoutes(){return <Routes><Route element={<Layout/>}><Route path="/" element={<Navigate to="/events" replace/>}/><Route path="/login" element={<LoginPage/>}/><Route path="/register" element={<RegisterPage/>}/><Route element={<ProtectedRoute/>}><Route path="/events" element={<EventsPage/>}/><Route path="/bookings" element={<BookingsPage/>}/></Route><Route element={<ProtectedRoute admin/>}><Route path="/admin/events" element={<AdminEventsPage/>}/></Route><Route path="*" element={<Navigate to="/events" replace/>}/></Route></Routes>;}
+export default function App(){return <BrowserRouter><AuthProvider><AppRoutes/></AuthProvider></BrowserRouter>;}
