@@ -27,3 +27,7 @@ class Booking(Base):
     cancelled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     user: Mapped["User"] = relationship(back_populates="bookings")
     event: Mapped["Event"] = relationship(back_populates="bookings")
+
+    @property
+    def event_starts_at(self):
+        return self.event.starts_at
