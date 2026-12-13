@@ -10,6 +10,7 @@ from app.models.event import Event
 from app.models.user import User
 from app.models.booking import Booking
 from app.services.booking_service import BookingService, EventUnavailable
+from app.services.auth_service import AuthService, EmailAlreadyRegistered
 
 pytestmark = pytest.mark.skipif(
     not os.getenv("TEST_DATABASE_URL","").startswith(("postgresql://","postgresql+psycopg://")),
@@ -58,7 +59,7 @@ def test_parallel_cancellation_restores_seats_once(db_engine):
             barrier.wait(timeout=10)
             try:
                 BookingService(db).cancel(booking_id,user_id); return "cancelled"
-            except Exception:
+            except InvalidBookingState:
                 return "lost-race"
     with ThreadPoolExecutor(max_workers=2) as pool:
         results=list(pool.map(lambda _:cancel(),range(2)))
@@ -66,3 +67,31 @@ def test_parallel_cancellation_restores_seats_once(db_engine):
         assert db.get(Event,event_id).seats_available==10
         assert db.get(Booking,booking_id).status=="cancelled"
     assert results.count("cancelled")==1
+
+
+
+def test_parallel_duplicate_registrations_create_exactly_one_user(db_engine):
+    from threading import Barrier
+    from sqlalchemy import func, select
+    from app.models.user import User
+
+    factory = sessionmaker(bind=db_engine, autoflush=False, expire_on_commit=False)
+    barrier = Barrier(2)
+
+    def register():
+        with factory() as db:
+            barrier.wait(timeout=10)
+            try:
+                AuthService(db).register("same-race@example.com", "strong-password-123")
+                return "created"
+            except EmailAlreadyRegistered:
+                return "duplicate"
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(lambda _: register(), range(2)))
+
+    with factory() as db:
+        count = db.scalar(select(func.count(User.id)).where(User.email == "same-race@example.com"))
+    assert results.count("created") == 1
+    assert results.count("duplicate") == 1
+    assert count == 1
