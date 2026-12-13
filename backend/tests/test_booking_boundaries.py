@@ -20,7 +20,7 @@ def test_cannot_cancel_after_event_has_started(db_engine, client):
     starts=datetime.now(timezone.utc)+timedelta(days=2)
     created=client.post("/api/events",headers=admin_headers,json={"code":"LATE-CANCEL","name":"Late Cancel Test","venue":"Hall","category":"concert","starts_at":starts.isoformat(),"ticket_price":"100.00","seats_available":4})
     event_id=created.json()["id"]
-    booking=client.post(f"/api/bookings/{event_id}/book",headers=headers,json={"tickets":2}).json()
+    booking=client.post(f"/api/events/{event_id}/book",headers=headers,json={"tickets":2}).json()
     with factory() as db:
         db.execute(update(Event).where(Event.id==event_id).values(starts_at=datetime.now(timezone.utc)-timedelta(minutes=1)))
         db.commit()
