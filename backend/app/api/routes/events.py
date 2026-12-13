@@ -10,7 +10,9 @@ from app.api.deps import get_current_user, require_admin
 from app.db.session import get_db
 from app.models.event import Event
 from app.models.user import User
-from app.schemas.event import Category, EventCreate, EventRead, EventUpdate
+from app.schemas.event import Category, EventCreate, EventRead, EventSeatsAdd, EventUpdate
+from app.schemas.booking import BookingCreate, BookingRead
+from app.services.booking_service import BookingService, EventUnavailable, InvalidBookingState
 from app.services.event_service import DuplicateEventCode, EventHasBookings, EventNotFound, EventService
 
 router = APIRouter(prefix="/events", tags=["events"])
@@ -66,12 +68,22 @@ def delete_event(event_id: int, db: Session = Depends(get_db), _admin: User = De
         raise HTTPException(status_code=409, detail="Cannot delete an event with bookings or preserved booking history")
 
 
+@router.post("/{event_id}/book", response_model=BookingRead, status_code=status.HTTP_201_CREATED)
+def book_tickets(event_id: int, payload: BookingCreate, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    try:
+        return BookingService(db).create(user.id, event_id, payload.tickets)
+    except EventUnavailable:
+        raise HTTPException(status_code=409, detail="Event has started, does not exist, or has insufficient seats")
+    except InvalidBookingState:
+        raise HTTPException(status_code=422, detail="Ticket quantity must be a positive integer")
+
+
 @router.post("/{event_id}/add-seats", response_model=EventRead)
-def add_event_seats(event_id: int, seats: Annotated[int, Query(ge=1)], db: Session = Depends(get_db), _admin: User = Depends(require_admin)):
+def add_event_seats(event_id: int, payload: EventSeatsAdd, db: Session = Depends(get_db), _admin: User = Depends(require_admin)):
     event = db.get(Event, event_id)
     if event is None:
         raise HTTPException(status_code=404, detail="Event not found")
-    db.execute(update(Event).where(Event.id == event_id).values(seats_available=Event.seats_available + seats).execution_options(synchronize_session=False))
+    db.execute(update(Event).where(Event.id == event_id).values(seats_available=Event.seats_available + payload.seats).execution_options(synchronize_session=False))
     db.commit()
     db.refresh(event)
     return event
