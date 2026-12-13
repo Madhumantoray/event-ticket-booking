@@ -1,5 +1,6 @@
 import {useEffect,useState} from "react";
 import {api} from "../api";
+const localDateTime=value=>{const d=new Date(value);const pad=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;};
 const blank={code:"",name:"",venue:"",category:"concert",starts_at:"",ticket_price:"",seats_available:""};
 export default function AdminEventsPage(){
  const [events,setEvents]=useState([]);const [form,setForm]=useState(blank);const [editing,setEditing]=useState(null);const [error,setError]=useState("");const [notice,setNotice]=useState("");
@@ -7,9 +8,9 @@ export default function AdminEventsPage(){
  useEffect(()=>{load();},[]);
  const change=(k,v)=>setForm(s=>({...s,[k]:v}));
  async function submit(e){e.preventDefault();setError("");setNotice("");const payload={...form,starts_at:new Date(form.starts_at).toISOString(),ticket_price:Number(form.ticket_price)};if(!editing)payload.seats_available=Number(form.seats_available);else delete payload.seats_available;try{if(editing)await api(`/events/${editing}`,{method:"PUT",body:JSON.stringify(payload)});else await api("/events",{method:"POST",body:JSON.stringify(payload)});setNotice(editing?"Event updated.":"Event created.");setForm(blank);setEditing(null);await load();}catch(e){setError(e.message);}}
- function edit(event){setEditing(event.id);setForm({...event,starts_at:new Date(event.starts_at).toISOString().slice(0,16)});window.scrollTo({top:0,behavior:"smooth"});}
+ function edit(event){setEditing(event.id);setForm({...event,starts_at:localDateTime(event.starts_at)});window.scrollTo({top:0,behavior:"smooth"});}
  async function remove(id){if(!window.confirm("Delete this event? Booking history is preserved."))return;try{await api(`/events/${id}`,{method:"DELETE"});setNotice("Event deleted.");await load();}catch(e){setError(e.message);}}
- async function addSeats(id){const value=window.prompt("How many additional seats?");if(value===null)return;const seats=Number(value);if(!Number.isInteger(seats)||seats<1){setError("Enter a whole number greater than zero.");return;}try{await api(`/events/${id}/add-seats?seats=${seats}`,{method:"POST"});await load();}catch(e){setError(e.message);}}
+ async function addSeats(id){const value=window.prompt("How many additional seats?");if(value===null)return;const seats=Number(value);if(!Number.isInteger(seats)||seats<1){setError("Enter a whole number greater than zero.");return;}try{await api(`/events/${id}/add-seats`,{method:"POST",body:JSON.stringify({seats})});await load();}catch(e){setError(e.message);}}
  return <section><p className="text-sm font-bold uppercase tracking-widest text-violet-700">Admin workspace</p><h1 className="mt-1 text-3xl font-black">Manage events</h1><p className="mt-2 text-slate-500">Create events, update details and manage seat inventory.</p>
  {error&&<p role="alert" className="mt-5 rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}{notice&&<p role="status" className="mt-5 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-700">{notice}</p>}
  <form onSubmit={submit} className="mt-7 grid gap-4 rounded-3xl border border-slate-200 bg-white p-5 sm:grid-cols-2 lg:grid-cols-3"><h2 className="text-xl font-bold sm:col-span-2 lg:col-span-3">{editing?"Edit event":"Create an event"}</h2>
