@@ -64,7 +64,7 @@ The backend uses a layered structure. HTTP concerns stay in routers; business ru
 
 ```text
 React SPA (Vite)
-  ├── AuthContext / ProtectedRoute / AdminRoute
+  ├── AuthContext / ProtectedRoute (admin role check)
   ├── Pages and reusable components
   └── Shared API client (Bearer JWT)
            │  /api/*
@@ -262,7 +262,7 @@ Login request uses the same fields. A successful login returns `access_token`, `
 | POST | `/events` | Admin | Create an event |
 | PUT | `/events/{event_id}` | Admin | Update event details |
 | DELETE | `/events/{event_id}` | Admin | Delete an event with no booking history |
-| POST | `/events/{event_id}/add-seats?seats=10` | Admin | Add available seats |
+| POST | `/events/{event_id}/add-seats` | Admin | Add available seats using `{"seats": 10}` |
 
 Event creation fields:
 
@@ -286,7 +286,7 @@ Updating an event changes descriptive details, category, start time or price. It
 
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
-| POST | `/bookings/{event_id}/book` | User | Book tickets for an event |
+| POST | `/events/{event_id}/book` | User | Book tickets for an event |
 | GET | `/bookings/me` | User | List the current user's bookings |
 | POST | `/bookings/{booking_id}/cancel` | Booking owner | Cancel an eligible booking |
 
