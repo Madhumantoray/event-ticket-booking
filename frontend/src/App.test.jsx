@@ -6,8 +6,8 @@ describe("Evently application",()=>{
  it("redirects visitors to login before protected events",async()=>{render(<App/>);expect(await screen.findByRole("heading",{name:/welcome back/i})).toBeInTheDocument();});
  it("logs in and displays the event dashboard",async()=>{
   vi.stubGlobal("fetch",vi.fn()
-   .mockResolvedValueOnce({ok:true,status:200,json:async()=>({access_token:"test-token",user:{id:1,email:"user@example.com",role:"user"}})})
-   .mockResolvedValueOnce({ok:true,status:200,json:async()=>[]}));
+   .mockResolvedValueOnce({ok:true,status:200,text:async()=>JSON.stringify({access_token:"test-token",user:{id:1,email:"user@example.com",role:"user"}})})
+   .mockResolvedValueOnce({ok:true,status:200,text:async()=>JSON.stringify([])}));
   render(<App/>);
   fireEvent.change(await screen.findByLabelText("Email"),{target:{value:"user@example.com"}});
   fireEvent.change(screen.getByLabelText("Password"),{target:{value:"password123"}});
