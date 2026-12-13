@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -15,6 +16,18 @@ class Settings(BaseSettings):
         env_file=Path(__file__).resolve().parents[3] / ".env",
         extra="ignore",
     )
+
+    @model_validator(mode="after")
+    def validate_production_secrets(self):
+        if self.environment.lower() == "production":
+            secret = self.jwt_secret_key
+            if secret == "development-only-change-this-secret" or len(secret) < 32:
+                raise ValueError(
+                    "Production requires a unique JWT_SECRET_KEY of at least 32 characters."
+                )
+            if "replace-with" in secret.lower() or "change-this" in secret.lower():
+                raise ValueError("Production JWT_SECRET_KEY must not be a placeholder.")
+        return self
 
 
 settings = Settings()

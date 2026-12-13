@@ -1,3 +1,4 @@
+# Python
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -5,8 +6,37 @@ __pycache__/
 htmlcov/
 .venv/
 venv/
-.env
+
+# Node / frontend build output
 node_modules/
 dist/
 .vite/
+
+# Environment files: keep only committed example templates
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Local databases, logs, editor and OS files
+*.sqlite
+*.sqlite3
+*.db
+*.log
 .DS_Store
+.idea/
+.vscode/
+
+# Private keys, certificates and credential material
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials.json
+secrets.json
+
+# Terraform state
+*.tfstate
+*.tfstate.*
