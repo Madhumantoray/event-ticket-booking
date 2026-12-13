@@ -84,9 +84,9 @@ def test_booking_validation_insufficient_seats_and_owner_cancellation(db_engine,
     admin = admin_headers(db_engine, client)
     event_id = client.post("/api/events",json=event_payload("BOOK-1",seats=2),headers=admin).json()["id"]
     for invalid in (0, 1.5, "1", True):
-        assert client.post(f"/api/bookings/{event_id}/book",json={"tickets":invalid},headers=owner).status_code == 422
-    assert client.post(f"/api/bookings/{event_id}/book",json={"tickets":3},headers=owner).status_code == 409
-    booked = client.post(f"/api/bookings/{event_id}/book",json={"tickets":2},headers=owner)
+        assert client.post(f"/api/events/{event_id}/book",json={"tickets":invalid},headers=owner).status_code == 422
+    assert client.post(f"/api/events/{event_id}/book",json={"tickets":3},headers=owner).status_code == 409
+    booked = client.post(f"/api/events/{event_id}/book",json={"tickets":2},headers=owner)
     assert booked.status_code == 201
     booking_id = booked.json()["id"]
     assert client.post(f"/api/bookings/{booking_id}/cancel",headers=other).status_code == 403
@@ -100,7 +100,7 @@ def test_past_events_cannot_be_booked(db_engine, client):
     admin = admin_headers(db_engine, client)
     past = event_payload("PAST-1", starts_at=datetime.now(timezone.utc)-timedelta(days=1))
     event_id = client.post("/api/events",json=past,headers=admin).json()["id"]
-    assert client.post(f"/api/bookings/{event_id}/book",json={"tickets":1},headers=owner).status_code == 409
+    assert client.post(f"/api/events/{event_id}/book",json={"tickets":1},headers=owner).status_code == 409
 
 @pytest.mark.parametrize("path", ["/api/events", "/api/bookings/me"])
 def test_protected_routes_require_token(client, path):
