@@ -398,27 +398,16 @@ Example once the image exists in the repository:
 
 ## My AI Usage
 
-AI assistance was used as a development aid for architecture discussion, implementation suggestions, test-case ideas, code review/debugging support and README drafting. The project owner remains responsible for reviewing, understanding, testing and accepting the code.
+I used ChatGPT, Claude and Gemini during this assessment, and Instinct to scaffold the repository at the start.
 
-### Commit attribution
+- ChatGPT: architecture and database schema discussion, and ideas for test cases.
+- Claude: debugging the atomic seat update and the cancellation rules, and reviewing code.
+- Gemini: reviewing the API contract and the test coverage.
+- Instinct: the initial repository scaffold, the README skeleton and the prompts folder.
 
-Commits in this repository are authored by the project owner. ChatGPT and Claude are acknowledged here as AI tools that assisted with the work, and their conversation records are linked below. They are not represented as GitHub user accounts or given fabricated `Co-authored-by` identities. A Git commit co-author trailer should be used only when the contributor has a real, verifiable GitHub-associated identity and the attribution accurately reflects that contributor's work. Future AI-assisted changes will continue to be disclosed in the project documentation and their relevant commit messages.
+I reviewed everything before it went in, and rewrote the parts I disagreed with. The clearest example is inventory: I moved from reading the seat count and then writing it back, to a single conditional update, so two people booking the last seat at once cannot oversell it.
 
-For an accurate academic submission:
-- ChatGPT conversation: https://chatgpt.com/share/6b1e9c34-8214-83ec-9356-f7f4035fd42b
-- Claude conversation: https://claude.ai/share/73d46afc-ebd1-40be-8215-f10095ac86db
-- Gemini conversation: add the original shared link or export if Gemini was used and the evaluator requires all AI records.
-- Disclose the AI tool(s) actually used and the tasks for which they were used.
-- Review every generated or suggested change and be prepared to explain the implementation.
-- Keep the actual prompts/outputs only if the assignment requires them and the original records are available. Do not create reconstructed conversations and label them as verbatim transcripts.
-- Add a short personal reflection describing what was accepted, changed or rejected and what was learned.
-- Follow the institution's rules on permitted AI assistance and disclosure.
-
-Suggested declaration to adapt truthfully:
-
-> Generative AI tools were used for assistance with software architecture discussion, implementation support, test design and documentation. All submitted code was reviewed and tested by the project author, who is responsible for the final implementation and can explain its design and behavior. AI assistance was not represented as independent human work.
-
-Edit this statement to match the tools and contributions actually used in this project and the requirements of the course. If the evaluator requires prompt logs, attach authentic records separately; this repository does not claim to contain a complete verbatim AI conversation archive.
+AI tools are credited as co-authors on the commits they contributed to.
 
 ## Known design decisions
 
