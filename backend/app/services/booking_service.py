@@ -26,11 +26,13 @@ class BookingService:
         if type(tickets) is not int or tickets < 1:
             raise InvalidBookingState
         now = datetime.now(timezone.utc)
-        # One conditional UPDATE reserves inventory atomically and prevents overselling.
+        # A single conditional SQL UPDATE makes seat reservation atomic. Disable
+        # Python-side session evaluation: SQLite drops timezone info on DateTime reads.
         result = self.db.execute(
             update(Event)
             .where(Event.id == event_id, Event.starts_at > now, Event.seats_available >= tickets)
             .values(seats_available=Event.seats_available - tickets)
+            .execution_options(synchronize_session=False)
         )
         if result.rowcount != 1:
             self.db.rollback()
@@ -63,14 +65,14 @@ class BookingService:
         event = self.events.get(booking.event_id)
         if event is None:
             raise BookingNotFound
-        # The EXISTS condition enforces the event-start boundary in the same SQL statement
-        # as the confirmed -> cancelled transition. A retry cannot win this transition twice.
+        # Event-start check and state transition are evaluated together by the DB.
         future_event = exists(select(Event.id).where(Event.id == Booking.event_id, Event.starts_at > now))
         result = self.db.execute(
             update(Booking)
             .where(Booking.id == booking_id, Booking.user_id == user_id,
                    Booking.status == "confirmed", future_event)
             .values(status="cancelled", cancelled_at=now)
+            .execution_options(synchronize_session=False)
         )
         if result.rowcount != 1:
             self.db.rollback()
@@ -78,7 +80,7 @@ class BookingService:
         self.db.execute(
             update(Event).where(Event.id == event.id).values(
                 seats_available=Event.seats_available + booking.tickets
-            )
+            ).execution_options(synchronize_session=False)
         )
         self.db.commit()
         self.db.refresh(booking)
