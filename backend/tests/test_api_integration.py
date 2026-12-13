@@ -138,8 +138,11 @@ def test_booking_route_contract_and_add_seats_json_body(db_engine, client):
 
     assert client.post(f"/api/bookings/{event_id}/book", json={"tickets": 1}, headers=user).status_code == 404
     assert client.post(f"/api/events/{event_id}/book", json={"tickets": 1}, headers=user).status_code == 201
+    assert client.post(f"/api/events/{event_id}/add-seats", json={"seats": 2}, headers=user).status_code == 403
+    assert client.post(f"/api/events/{event_id}/book", json={"tickets": 1}).status_code == 401
 
     assert client.post(f"/api/events/{event_id}/add-seats?seats=5", headers=admin).status_code == 422
     added = client.post(f"/api/events/{event_id}/add-seats", json={"seats": 5}, headers=admin)
     assert added.status_code == 200
     assert added.json()["seats_available"] == 6
+    assert client.post(f"/api/events/{event_id}/add-seats", json={"seats": True}, headers=admin).status_code == 422
