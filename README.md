@@ -381,20 +381,31 @@ The GitHub Actions workflow checks out a fresh copy of the repository on pushes 
 
 ## Screenshots
 
-See [docs/screenshots/README.md](docs/screenshots/README.md) for the exact capture checklist. Screenshots should be captured from the running application with representative sample data. No fabricated or placeholder screenshots are presented as actual application output. Add real images to `docs/screenshots/` and update this section with Markdown image links when captured.
+Captured from the running application with seeded sample data.
 
-Recommended evidence:
-- `login.png` — login screen.
-- `events-dashboard.png` — event listing and search filters.
-- `booking.png` — event card and ticket booking flow.
-- `my-bookings.png` — a user's booking history.
-- `admin-events.png` — administrator event management.
+![Login page](https://github.com/user-attachments/assets/4cccc631-a9d7-48cf-9d50-348feb7aaed9)
 
-Example once the image exists in the repository:
+*Login page.*
 
-```markdown
-![Event listing and filters](docs/screenshots/events-dashboard.png)
-```
+![Account registration](https://github.com/user-attachments/assets/f0dd8735-0e45-4d28-aac7-9b6b52bc77f1)
+
+*Account registration.*
+
+![Event discovery](https://github.com/user-attachments/assets/da06d6b1-0aa0-485e-85f9-fd89cc40fe4d)
+
+*Event discovery with search filters.*
+
+![My tickets](https://github.com/user-attachments/assets/a33d7a6e-c4f8-4cad-80ae-3342b7b7d311)
+
+*A user's booking history.*
+
+![API documentation](https://github.com/user-attachments/assets/0a87fade-1cae-4cfa-9fa9-548324543f28)
+
+*Interactive API documentation at `/docs`.*
+
+![Development server](https://github.com/user-attachments/assets/032f9dfe-26da-4176-b6ee-5632c31b3ef1)
+
+*Frontend development server.*
 
 ## My AI Usage
 
