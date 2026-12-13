@@ -1,6 +1,6 @@
 import {useEffect,useState} from "react";
 import {api} from "../api";
-const localDateTime=value=>{const d=new Date(value);const pad=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;};
+export const localDateTime=value=>{const d=new Date(value);const pad=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;};
 const blank={code:"",name:"",venue:"",category:"concert",starts_at:"",ticket_price:"",seats_available:""};
 export default function AdminEventsPage(){
  const [events,setEvents]=useState([]);const [form,setForm]=useState(blank);const [editing,setEditing]=useState(null);const [error,setError]=useState("");const [notice,setNotice]=useState("");
