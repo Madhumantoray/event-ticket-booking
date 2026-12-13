@@ -18,6 +18,7 @@ A full-stack event discovery and ticket booking application. Users can register,
 - [Frontend and API integration](#frontend-and-api-integration)
 - [Concurrency and data integrity](#concurrency-and-data-integrity)
 - [Testing](#testing)
+- [Automated test report](docs/TEST_REPORT.md)
 - [Screenshots](#screenshots)
 - [My AI Usage](#my-ai-usage)
 - [Known design decisions](#known-design-decisions)
@@ -372,7 +373,7 @@ npm run build
 
 ### Continuous integration
 
-The GitHub Actions workflow runs on pushes and pull requests targeting `main`. It:
+The GitHub Actions workflow checks out a fresh copy of the repository on pushes and pull requests targeting `main`. It:
 1. Starts PostgreSQL 16 for the backend job.
 2. Installs Python dependencies and applies Alembic migrations.
 3. Runs backend tests with coverage.
@@ -380,7 +381,7 @@ The GitHub Actions workflow runs on pushes and pull requests targeting `main`. I
 
 ## Screenshots
 
-Screenshots should be captured from the running application with representative sample data. No fabricated or placeholder screenshots are presented as actual application output. Add real images to `docs/screenshots/` and update this section with Markdown image links when captured.
+See [docs/screenshots/README.md](docs/screenshots/README.md) for the exact capture checklist. Screenshots should be captured from the running application with representative sample data. No fabricated or placeholder screenshots are presented as actual application output. Add real images to `docs/screenshots/` and update this section with Markdown image links when captured.
 
 Recommended evidence:
 - `login.png` — login screen.
