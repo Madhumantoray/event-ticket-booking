@@ -19,7 +19,7 @@ A full-stack event discovery and ticket booking application. Users can register,
 - [Concurrency and data integrity](#concurrency-and-data-integrity)
 - [Testing](#testing)
 - [Screenshots](#screenshots)
-- [AI usage and contribution disclosure](#ai-usage-and-contribution-disclosure)
+- [My AI Usage](#my-ai-usage)
 - [Known design decisions](#known-design-decisions)
 
 ## Features
@@ -395,11 +395,14 @@ Example once the image exists in the repository:
 ![Event listing and filters](docs/screenshots/events-dashboard.png)
 ```
 
-## AI usage and contribution disclosure
+## My AI Usage
 
 AI assistance was used as a development aid for architecture discussion, implementation suggestions, test-case ideas, code review/debugging support and README drafting. The project owner remains responsible for reviewing, understanding, testing and accepting the code.
 
 For an accurate academic submission:
+- ChatGPT conversation: https://chatgpt.com/share/6b1e9c34-8214-83ec-9356-f7f4035fd42b
+- Claude conversation: https://claude.ai/share/73d46afc-ebd1-40be-8215-f10095ac86db
+- Gemini conversation: add the original shared link or export if Gemini was used and the evaluator requires all AI records.
 - Disclose the AI tool(s) actually used and the tasks for which they were used.
 - Review every generated or suggested change and be prepared to explain the implementation.
 - Keep the actual prompts/outputs only if the assignment requires them and the original records are available. Do not create reconstructed conversations and label them as verbatim transcripts.
