@@ -13,7 +13,7 @@ A full-stack event discovery and ticket booking application. Users can register,
 - [Requirements](#requirements)
 - [Configuration](#configuration)
 - [Run locally](#run-locally)
-- [Database and administrator setup](#database-and-administrator-setup)
+- [Administrator setup](#3-provision-an-administrator)
 - [API reference](#api-reference)
 - [Frontend and API integration](#frontend-and-api-integration)
 - [Concurrency and data integrity](#concurrency-and-data-integrity)
