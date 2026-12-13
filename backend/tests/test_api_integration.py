@@ -105,3 +105,25 @@ def test_past_events_cannot_be_booked(db_engine, client):
 @pytest.mark.parametrize("path", ["/api/events", "/api/bookings/me"])
 def test_protected_routes_require_token(client, path):
     assert client.get(path).status_code == 401
+
+
+
+def test_registration_rejects_password_over_bcrypt_byte_limit(client):
+    # 37 two-byte characters exceed bcrypt's 72-byte input limit.
+    response = register(client, "too-long@example.com", "é" * 37)
+    assert response.status_code == 422
+
+
+def test_duplicate_registration_is_case_insensitive(client):
+    assert register(client, "Duplicate@example.com").status_code == 201
+    duplicate = register(client, "DUPLICATE@example.com")
+    assert duplicate.status_code == 409
+
+
+def test_login_with_overlong_password_fails_cleanly(client):
+    register(client, "safe@example.com")
+    response = client.post(
+        "/api/auth/login",
+        json={"email": "safe@example.com", "password": "é" * 37},
+    )
+    assert response.status_code == 401
