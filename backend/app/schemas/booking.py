@@ -14,6 +14,7 @@ class BookingRead(BaseModel):
     id: int
     user_id: int
     event_id: int
+    event_starts_at: datetime
     tickets: int
     unit_price: Decimal
     total_price: Decimal
