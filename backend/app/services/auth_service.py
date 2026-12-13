@@ -1,3 +1,4 @@
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.security import create_access_token, hash_password, verify_password
@@ -5,8 +6,12 @@ from app.models.user import User
 from app.repositories.user_repository import UserRepository
 
 
-class EmailAlreadyRegistered(Exception): pass
-class InvalidCredentials(Exception): pass
+class EmailAlreadyRegistered(Exception):
+    pass
+
+
+class InvalidCredentials(Exception):
+    pass
 
 
 class AuthService:
@@ -18,11 +23,20 @@ class AuthService:
         normalized = email.strip().lower()
         if self.users.by_email(normalized):
             raise EmailAlreadyRegistered
+
         user = User(email=normalized, password_hash=hash_password(password), role="user")
-        self.users.add(user)
-        self.db.commit()
-        self.db.refresh(user)
-        return user
+        try:
+            self.users.add(user)
+            self.db.commit()
+            self.db.refresh(user)
+            return user
+        except IntegrityError as exc:
+            self.db.rollback()
+            # The pre-check is only an optimization; the unique DB index is the
+            # authority when two registrations race.
+            if self.users.by_email(normalized):
+                raise EmailAlreadyRegistered from exc
+            raise
 
     def login(self, email: str, password: str) -> tuple[str, User]:
         user = self.users.by_email(email.strip().lower())
