@@ -40,6 +40,10 @@ class EventUpdate(BaseModel):
         return value
 
 
+class EventSeatsAdd(BaseModel):
+    seats: int = Field(ge=1, strict=True)
+
+
 class EventRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
