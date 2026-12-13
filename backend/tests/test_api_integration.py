@@ -127,3 +127,19 @@ def test_login_with_overlong_password_fails_cleanly(client):
         json={"email": "safe@example.com", "password": "é" * 37},
     )
     assert response.status_code == 401
+
+
+
+def test_booking_route_contract_and_add_seats_json_body(db_engine, client):
+    register(client)
+    user = login(client)
+    admin = admin_headers(db_engine, client)
+    event_id = client.post("/api/events", json=event_payload("CONTRACT-1", seats=2), headers=admin).json()["id"]
+
+    assert client.post(f"/api/bookings/{event_id}/book", json={"tickets": 1}, headers=user).status_code == 404
+    assert client.post(f"/api/events/{event_id}/book", json={"tickets": 1}, headers=user).status_code == 201
+
+    assert client.post(f"/api/events/{event_id}/add-seats?seats=5", headers=admin).status_code == 422
+    added = client.post(f"/api/events/{event_id}/add-seats", json={"seats": 5}, headers=admin)
+    assert added.status_code == 200
+    assert added.json()["seats_available"] == 6
